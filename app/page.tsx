@@ -30,6 +30,16 @@ export default function Home() {
             <option>Mustang</option>
           </select>
 
+          <select className="w-full p-3 rounded-lg bg-zinc-900 border border-zinc-700 text-white">
+            <option value="">Year</option>
+              {Array.from(
+              { length: new Date().getFullYear() - 1990 + 1 },
+              (_, i) => new Date().getFullYear() - i
+              ).map((year) => (
+            <option key={year}>{year}</option>
+              ))}
+          </select>
+
           <select className="w-full p-3 rounded-lg bg-zinc-900 border border-zinc-700">
             <option>Trim</option>
             <option>Base</option>
